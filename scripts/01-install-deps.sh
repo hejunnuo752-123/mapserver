@@ -10,7 +10,7 @@ apt install -y \
   apache2 apache2-dev libapache2-mod-fcgid libfcgi-dev \
   libcurl4-openssl-dev libpng-dev libjpeg-dev libfreetype6-dev \
   libxml2-dev libsqlite3-dev libpcre3-dev libtiff-dev libgeotiff-dev \
-  postgresql-server-dev-all \
+  libpq-dev \
   dpkg-dev
 
 # Create working directories
