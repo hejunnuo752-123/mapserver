@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MapCache configuration template
+  Install path: /etc/mapcache/mapcache.xml
+  Supports auto-reload with FastCGI
+-->
+<mapcache>
+
+   <auto_reload>true</auto_reload>
+
+   <!-- Cache storage -->
+   <cache name="disk" type="disk">
+      <base>/var/cache/mapcache</base>
+      <directory_layout>tms</directory_layout>
+   </cache>
+
+   <!-- Example: local MapServer WMS source -->
+   <source name="local_wms" type="wms">
+      <getmap>
+         <params>
+            <map>/opt/mapserver/maps/your.map</map>
+            <LAYERS>your_layer</LAYERS>
+            <FORMAT>image/png</FORMAT>
+            <TRANSPARENT>true</TRANSPARENT>
+         </params>
+      </getmap>
+      <http>
+         <url>http://localhost/cgi-bin/mapserv?</url>
+         <timeout>60</timeout>
+      </http>
+   </source>
+
+   <!-- Example tileset -->
+   <tileset name="your_layer">
+      <source>local_wms</source>
+      <cache>disk</cache>
+      <grid>WGS84</grid>
+      <format>PNG</format>
+      <metatile>5 5</metatile>
+      <metatile_buffer>10</metatile_buffer>
+      <expires>3600</expires>
+   </tileset>
+
+   <default_format>PNG</default_format>
+
+   <!-- Services -->
+   <service type="wms" enabled="true">
+      <full_wms>assemble</full_wms>
+      <resample_mode>bilinear</resample_mode>
+      <format>PNG</format>
+      <maxsize>4096</maxsize>
+   </service>
+   <service type="wmts" enabled="true"/>
+   <service type="tms" enabled="true"/>
+   <service type="kml" enabled="true"/>
+   <service type="gmaps" enabled="true"/>
+   <service type="ve" enabled="true"/>
+   <service type="demo" enabled="true"/>
+
+   <errors>report</errors>
+   <lock_dir>/var/cache/mapcache</lock_dir>
+
+</mapcache>

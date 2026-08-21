@@ -1,0 +1,60 @@
+name: Build MapCache DEB Packages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+      fail-fast: false
+
+    steps:
+      - name: Checkout builder scripts
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU for ARM
+        if: matrix.arch == 'arm64'
+        uses: docker/setup-qemu-action@v3
+
+      - name: Build (amd64 native)
+        if: matrix.arch == 'amd64'
+        run: |
+          chmod +x scripts/*.sh
+          sudo ./scripts/01-install-deps.sh
+          ./scripts/02-build-proj.sh
+          ./scripts/03-build-geos.sh
+          ./scripts/04-build-gdal.sh
+          ./scripts/05-build-mapserver.sh
+          ./scripts/06-build-mapcache.sh
+          ./scripts/07-package.sh amd64
+
+      - name: Build (arm64 via QEMU)
+        if: matrix.arch == 'arm64'
+        run: |
+          docker run --rm \
+            --platform linux/arm64 \
+            -v ${{ github.workspace }}:/work \
+            -w /work \
+            ubuntu:22.04 \
+            bash -c "
+              chmod +x scripts/*.sh &&
+              ./scripts/01-install-deps.sh &&
+              ./scripts/02-build-proj.sh &&
+              ./scripts/03-build-geos.sh &&
+              ./scripts/04-build-gdal.sh &&
+              ./scripts/05-build-mapserver.sh &&
+              ./scripts/06-build-mapcache.sh &&
+              ./scripts/07-package.sh arm64
+            "
+
+      - name: Upload DEB package
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapcache-server-1.0-${{ matrix.arch }}
+          path: output/*.deb
+          retention-days: 30
