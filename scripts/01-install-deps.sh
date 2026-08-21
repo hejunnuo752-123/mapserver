@@ -14,6 +14,6 @@ apt install -y \
   dpkg-dev
 
 # Create working directories
-mkdir -p /opt/src /opt/proj-9.9 /opt/geos-3.12 /opt/gdal-3.14 /opt/mapserver /opt/mapcache
+mkdir -p /opt/src /opt/proj /opt/geos /opt/gdal /opt/mapserver /opt/mapcache
 
 echo "=== [01] Dependencies installed ==="

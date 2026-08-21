@@ -11,7 +11,7 @@ mkdir -p build && cd build
 
 cmake .. \
   -DCMAKE_INSTALL_PREFIX=/opt/mapserver \
-  -DCMAKE_PREFIX_PATH="/opt/gdal-3.14;/opt/proj-9.9;/opt/geos-3.12" \
+  -DCMAKE_PREFIX_PATH="/opt/gdal;/opt/proj;/opt/geos" \
   -DWITH_FCGI=ON \
   -DWITH_GDAL=ON \
   -DWITH_PROJ=ON \

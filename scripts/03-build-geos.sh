@@ -1,20 +1,20 @@
 #!/bin/bash
 set -e
 
-echo "=== [03] Building GEOS 3.12.1 ==="
+echo "=== [03] Building GEOS (main branch) ==="
 cd /opt/src
 
-wget -q https://download.osgeo.org/geos/geos-3.12.1.tar.bz2
-tar xjf geos-3.12.1.tar.bz2
-cd geos-3.12.1
+# Clone from GitHub main branch
+git clone --depth 1 https://github.com/libgeos/geos.git geos
+cd geos
 mkdir -p build && cd build
 
 cmake .. \
-  -DCMAKE_INSTALL_PREFIX=/opt/geos-3.12 \
+  -DCMAKE_INSTALL_PREFIX=/opt/geos \
   -DBUILD_TESTING=OFF \
   -DCMAKE_BUILD_TYPE=Release
 
 make -j$(nproc)
 make install
 
-echo "=== [03] GEOS 3.12.1 built ==="
+echo "=== [03] GEOS built ==="

@@ -11,7 +11,7 @@ mkdir -p build && cd build
 
 cmake .. \
   -DCMAKE_INSTALL_PREFIX=/opt/mapcache \
-  -DCMAKE_PREFIX_PATH="/opt/gdal-3.14;/opt/geos-3.12" \
+  -DCMAKE_PREFIX_PATH="/opt/gdal;/opt/geos" \
   -DWITH_FCGI=ON \
   -DWITH_APACHE=OFF \
   -DWITH_SQLITE=ON \

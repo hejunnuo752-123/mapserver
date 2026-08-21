@@ -23,15 +23,18 @@ jobs:
 
       - name: Build (amd64 native)
         if: matrix.arch == 'amd64'
+        env:
+          LD_LIBRARY_PATH: /opt/proj/lib:/opt/gdal/lib:/opt/geos/lib:/opt/mapserver/lib:/opt/mapcache/lib
         run: |
           chmod +x scripts/*.sh
-          sudo ./scripts/01-install-deps.sh
-          ./scripts/02-build-proj.sh
-          ./scripts/03-build-geos.sh
-          ./scripts/04-build-gdal.sh
-          ./scripts/05-build-mapserver.sh
-          ./scripts/06-build-mapcache.sh
-          ./scripts/07-package.sh amd64
+          sudo -E ./scripts/01-install-deps.sh
+          sudo -E ./scripts/02-build-proj.sh
+          sudo -E ./scripts/03-build-geos.sh
+          sudo -E ./scripts/04-build-gdal.sh
+          sudo -E ./scripts/05-build-mapserver.sh
+          sudo -E ./scripts/06-build-mapcache.sh
+          sudo -E ./scripts/07-package.sh amd64
+          sudo chown -R runner:runner output
 
       - name: Build (arm64 via QEMU)
         if: matrix.arch == 'arm64'
@@ -40,6 +43,7 @@ jobs:
             --platform linux/arm64 \
             -v ${{ github.workspace }}:/work \
             -w /work \
+            -e LD_LIBRARY_PATH=/opt/proj/lib:/opt/gdal/lib:/opt/geos/lib:/opt/mapserver/lib:/opt/mapcache/lib \
             ubuntu:22.04 \
             bash -c "
               chmod +x scripts/*.sh &&
