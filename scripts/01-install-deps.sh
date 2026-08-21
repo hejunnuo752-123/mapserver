@@ -9,7 +9,7 @@ apt install -y \
   build-essential cmake git wget pkg-config \
   apache2 apache2-dev libapache2-mod-fcgid libfcgi-dev \
   libcurl4-openssl-dev libpng-dev libjpeg-dev libfreetype6-dev \
-  libxml2-dev libsqlite3-dev libpcre3-dev libtiff-dev libgeotiff-dev \
+  libxml2-dev libsqlite3-dev sqlite3 libpcre3-dev libtiff-dev libgeotiff-dev \
   libpq-dev \
   dpkg-dev
 
