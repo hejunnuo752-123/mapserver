@@ -11,7 +11,9 @@ apt install -y \
   libcurl4-openssl-dev libpng-dev libjpeg-dev libfreetype6-dev \
   libcairo2-dev libharfbuzz-dev libfribidi-dev libgif-dev \
   libxml2-dev libsqlite3-dev sqlite3 libpcre3-dev libtiff-dev libgeotiff-dev \
-  libpq-dev \
+  libpq-dev libprotobuf-c-dev protobuf-c-compiler \
+  libexempi-dev libxerces-c-dev librsvg2-dev libwebp-dev libopenjp2-7-dev \
+  libpython3-dev swig \
   dpkg-dev
 
 # Create working directories
