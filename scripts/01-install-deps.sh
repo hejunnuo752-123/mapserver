@@ -19,4 +19,14 @@ apt install -y \
 # Create working directories
 mkdir -p /opt/src /opt/proj /opt/geos /opt/gdal /opt/mapserver /opt/mapcache
 
+# Configure global library search path
+cat > /etc/ld.so.conf.d/mapcache-builder.conf <<EOF
+/opt/proj/lib
+/opt/geos/lib
+/opt/gdal/lib
+/opt/mapserver/lib
+/opt/mapcache/lib
+EOF
+ldconfig
+
 echo "=== [01] Dependencies installed ==="
